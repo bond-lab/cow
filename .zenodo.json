@@ -1,0 +1,63 @@
+{
+  "title": "Chinese Open Wordnet (COW)",
+  "description": "<p>The Chinese Open Wordnet (COW) is a wordnet for Mandarin Chinese (simplified characters), linked to the Princeton WordNet and the Collaborative Interlingual Index (CILI). It is the curated Chinese wordnet of the NTU Multilingual Corpus (NTU-MC): COW 0.9 (2014) and the senses, words and definitions added and checked since then while sense-tagging the Chinese part of the corpus. Lemmas have pinyin from CC-CEDICT.</p><p>It is released in WN-LMF, the XML format of the Global WordNet Association, and can be used with the wn Python module. From 1.1 on, a release is the last release and an ordered log of changes, each with its source and reason; the log is in the repository.</p>",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Bond, Francis",
+      "affiliation": "Palacký University Olomouc",
+      "orcid": "0000-0003-4973-8068"
+    },
+    {
+	"name": "Wang, Shan",
+	"affiliation": "University of Macau",
+        "orcid":  "0000-0001-6189-8246"
+    },
+    {
+	"name": "Morgado da Costa, Luís",
+	"affiliation": "Vrije Universiteit (VU) Amsterdam",
+	"orcid": "0000-0002-4097-8543" 
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Gao, Huini Eshley",
+      "type": "DataCollector"
+    },
+    {
+      "name": "Mok, Hazel Shu Wen",
+      "type": "DataCollector"
+    },
+    {
+      "name": "Tan, Jeanette Yiwen",
+      "type": "DataCollector"
+    },
+    {
+      "name": "Yeo, Jia Qi",
+      "type": "DataCurator"
+    },
+    {
+      "name": "Lim, Ryan Dao Wei",
+      "type": "DataCurator"
+    }
+  ],
+  "license": "other-open",
+  "language": "cmn",
+  "keywords": [
+    "wordnet",
+    "Chinese",
+    "Mandarin",
+    "lexical database",
+    "lexical semantics",
+    "WN-LMF",
+    "Interlingual Index"
+  ],
+  "notes": "Please cite: Shan Wang and Francis Bond (2013). Building the Chinese Open Wordnet (COW): Starting from Core Synsets. In Proceedings of the 11th Workshop on Asian Language Resources (ALR-11), IJCNLP 2013, pp 10-18. Nagoya.",
+  "related_identifiers": [
+    {
+      "identifier": "https://bond-lab.github.io/cow/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
