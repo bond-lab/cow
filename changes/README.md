@@ -89,6 +89,18 @@ COW did not have (ILI only, no relations: omw-en has the concept).
 3,721 new entries get their pinyin from CC-CEDICT (`set_pronunciation`);
 13 with several readings, or none, have no pinyin yet.
 
+## Pinyin for the entries without it (2026-11-19)
+
+219 entries that had no pinyin get it from CC-CEDICT
+(`scripts/add_pinyin.py`): 151 have one reading there; for 18 with
+several, Claude chose among CC-CEDICT's readings the one that fits the
+senses of the entry (the record's source says which and why); 50 that
+are not in CC-CEDICT have a reading composed from the words and
+characters that are (`notation` `composed`).  295 are left, listed with
+the reason in `no-pinyin.tsv`: 69 have a character CC-CEDICT lacks, 223
+have Latin letters, digits or hyphens, and 3 composed readings were
+wrong.
+
 The 408 corpus-tagged senses that the review removed are not added:
 they wait for a ruling in NTU-MC
 `docs/quality-sample/removed-but-tagged/cmn.tsv`.

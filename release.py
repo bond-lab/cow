@@ -49,9 +49,9 @@ BASE_XZ_SHA256 = "93e9357dda50a38ce626904c2229479afa177df74d9c504aebfeba06ff2f24
 BASE_XML_SHA256 = "c07e0c1e9870e344674df76d3dd50eb912c829301795c2141fa5d563d32ef13f"
 BASE = ROOT / "build" / "base" / f"cow-{BASE_VERSION}.xml"
 CHANGES = ROOT / "changes" / f"cow-{BASE_VERSION}.jsonl"
-SHARED_VERSION = "0.1"
+SHARED_VERSION = "0.2"
 SHARED = ROOT.parent / "omw-ntumc" / "build" / f"omw-ntumc-{SHARED_VERSION}.xml"
-SHARED_SHA256 = "6ee5f6a254907d4fbdaa0e4238dddf0c3012ee92ef27fdd7d79815c46ff7c3f0"
+SHARED_SHA256 = "2d53caf73bb02498169f484cedd7c216cee32e0ed9e5ba5764df647a31997666"
 
 log = logging.getLogger("release")
 
