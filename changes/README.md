@@ -132,3 +132,15 @@ The pronoun synsets carry omw-pronoun's identifiers instead
 
 1.1 has two entries for 冷淡的 (r), both in `cow-00421978-r`.  A
 `remove_sense` record takes the second (`cow-w66121`) away.
+
+## Relations omw-ntumc 0.2 changed (2026-11-19)
+
+omw-ntumc 0.2 changed relations of the shared concepts after Francis
+Bond's reviews: kinds that had been entered as instances, and part,
+member, topic and usage links that ran the wrong way.  It lists each in
+its `data/relations-changed.tsv`.  The wordnet still had the old
+relation, or its inverse on the other synset, so with 0.2 it would say
+both.  296 `remove_relation` records take the old ones out and 60
+`add_relation` records put the inverse of the new relation on the other
+synset (NTU-MC `scripts/2026-11/sync_shared_relations.py`); the new
+relation itself comes from omw-ntumc.
