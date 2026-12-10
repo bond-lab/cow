@@ -132,11 +132,13 @@ Open English Wordnet (`etc/wordnets.toml`, `etc/local.json`).  To
 rebuild it, with a checkout of Cygnet beside this one (`../cygnet`):
 
 ```bash
-# after a release: point etc/wordnets.toml at the new archive
+# after a release: point etc/wordnets.toml at the new archive, and the
+# database urls in etc/local.json at the new release
 bash scripts/cygnet.sh                   # -> docs/search/, build/release/search-*.tar*
 bash ../cygnet/run.sh docs/search        # look at it
 gh release upload vVERSION build/release/search-data.tar \
-    build/release/search-summaries.tar.gz --clobber
+    build/release/search-summaries.tar.gz \
+    build/release/cow-cygnet.db.gz build/release/cow-provenance.db.gz --clobber
 gh workflow run pages.yml                # redeploy with the new data
 ```
 

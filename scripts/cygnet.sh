@@ -15,8 +15,9 @@
 #   build/release/search-data.tar, search-summaries.tar.gz
 #       the same static data, to attach to the GitHub release:
 #       .github/workflows/pages.yml unpacks them into docs/search/
-# and, in build/cygnet-work/web/, the databases for Python users
-# (cygnet.db.gz, provenance.db.gz), which the page does not load.
+#   build/release/cow-cygnet.db.gz, cow-provenance.db.gz
+#       the databases, for Python users, also to attach to the release:
+#       the page does not load them, its About tab links to them
 #
 # Set SITE_DIR to write the site somewhere else.
 # Serve the result with: bash ../cygnet/run.sh docs/search
@@ -68,5 +69,10 @@ tar -czf "$RELEASE_DIR/search-summaries.tar.gz" -C "$CYGNET_WORK/web" summaries
 # shipped.  Not compressed again: the packs already are.
 python3 "$CYGNET_DIR/scripts/data_files.py" "$CYGNET_WORK/web/data" \
     | tar -cf "$RELEASE_DIR/search-data.tar" -C "$CYGNET_WORK/web" -T -
+
+# The databases, for Python users: the About tab links to them on the release
+# (the urls in etc/local.json name the release).
+cp "$CYGNET_WORK/web/cygnet.db.gz"     "$RELEASE_DIR/cow-cygnet.db.gz"
+cp "$CYGNET_WORK/web/provenance.db.gz" "$RELEASE_DIR/cow-provenance.db.gz"
 
 echo "Done: serve it with 'bash $CYGNET_DIR/run.sh $SITE_DIR'"

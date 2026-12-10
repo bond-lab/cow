@@ -12,10 +12,12 @@
   "databases": {
     "main": {
       "filename": "cow-cygnet.db.gz",
+      "url": "https://github.com/bond-lab/cow/releases/download/v1.1/cow-cygnet.db.gz",
       "description": "The Chinese Open Wordnet with the Open English Wordnet: synsets, senses, forms, definitions and examples."
     },
     "provenance": {
       "filename": "cow-provenance.db.gz",
+      "url": "https://github.com/bond-lab/cow/releases/download/v1.1/cow-provenance.db.gz",
       "description": "Provenance records tracing every data point back to its source and original identifier."
     }
   },
