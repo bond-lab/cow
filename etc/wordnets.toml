@@ -1,0 +1,8 @@
+# Wordnets in the COW Cygnet search site (see scripts/cygnet.sh).
+# Cygnet needs an English base first; OEWN also gives the ILI-linked concepts
+# their English words and definitions.
+en = ["https://en-word.net/static/english-wordnet-2025-plus.xml.gz"]
+
+# The Chinese Open Wordnet.  After a release, point this at the new archive
+# and run scripts/cygnet.sh.
+cmn = ["https://github.com/bond-lab/cow/releases/download/v1.1/cow-1.1.tar.xz"]

@@ -1,0 +1,101 @@
+name: Deploy to GitHub Pages
+
+# Serves docs/: the COW web page, with the Cygnet search in docs/search/.
+# The search page reads static data (data/, summaries/) that is too large
+# to commit: scripts/cygnet.sh builds it and it is attached to a release as
+# search-data.tar and search-summaries.tar.gz.
+
+on:
+  push:
+    branches: [master]
+    paths: ['docs/**', '.github/workflows/pages.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release with the search data (default: the newest that has it)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Find the release with the search data
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          # Not the release that started the run: a release may be published
+          # before its search data is attached.
+          if [[ -z "$TAG" ]]; then
+            TAG=$(gh api "repos/$REPO/releases" --paginate --jq \
+              '.[] | select(.draft | not)
+                   | select(any(.assets[]; .name == "search-data.tar"))
+                   | .tag_name' | head -n 1)
+          fi
+          if [[ -z "$TAG" ]]; then
+            echo "::error::No release has search-data.tar"
+            exit 1
+          fi
+          echo "Search data from release $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      # Not cached: a release's assets can be replaced under the same tag.
+      - name: Download and unpack the search data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          gh release download "$TAG" --repo "$REPO" --dir . \
+            --pattern search-data.tar --pattern search-summaries.tar.gz
+          tar -xf search-data.tar -C docs/search/
+          tar -xzf search-summaries.tar.gz -C docs/search/
+          rm search-data.tar search-summaries.tar.gz
+          test -f docs/search/data/manifest.json
+          echo "The site is $(du -sm docs | cut -f1) MB"
+
+      - name: Read the Cygnet commit of the page
+        id: cygnet
+        run: echo "ref=$(cat docs/search/cygnet-commit.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch Cygnet's page compiler
+        uses: actions/checkout@v6
+        with:
+          repository: omwn/cygnet
+          ref: ${{ steps.cygnet.outputs.ref }}
+          path: cygnet-src
+          sparse-checkout: scripts
+
+      - name: Compile the page's JSX
+        # Visitors then skip Babel's ~4 s compile in the browser.  The
+        # committed page stays Cygnet's own, so it can be compared with it.
+        run: python3 cygnet-src/scripts/compile_page.py docs/search/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

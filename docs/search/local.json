@@ -1,0 +1,34 @@
+{
+  "title": "Chinese Open Wordnet",
+  "name": "COW",
+  "tagline": "汉语开放词网",
+  "icon": "🐄",
+
+  "searchLanguage": ["cmn-Hans", "en"],
+  "displayLanguage": "cmn-Hans",
+
+  "repository": "https://github.com/bond-lab/cow",
+
+  "databases": {
+    "main": {
+      "filename": "cow-cygnet.db.gz",
+      "description": "The Chinese Open Wordnet with the Open English Wordnet: synsets, senses, forms, definitions and examples."
+    },
+    "provenance": {
+      "filename": "cow-provenance.db.gz",
+      "description": "Provenance records tracing every data point back to its source and original identifier."
+    }
+  },
+
+  "logo": null,
+
+  "about": {
+    "intro": "<p>The Chinese Open Wordnet (COW) is a wordnet of Mandarin Chinese (simplified characters), linked to the Collaborative Interlingual Index and shown here with the Open English Wordnet.</p><p>See the <a href='../' style='text-decoration:underline'>project page</a> for the description, downloads and references; source and data are on <a href='https://github.com/bond-lab/cow' style='text-decoration:underline'>GitHub</a>.</p>",
+    "citation": "If you use the Chinese Open Wordnet, please cite Wang and Bond (2013).  For the interface, please cite Maudslay and Bond (2026).",
+    "languageData": "Chinese is from the Chinese Open Wordnet; English is from the Open English Wordnet."
+  },
+
+  "publications": [
+    "Shan Wang and Francis Bond (2013) Building the Chinese Open Wordnet (COW): Starting from Core Synsets. In <em>Proceedings of the 11th Workshop on Asian Language Resources (ALR-11), IJCNLP 2013</em>, pp 10–18. Nagoya."
+  ]
+}

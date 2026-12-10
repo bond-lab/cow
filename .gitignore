@@ -1,3 +1,7 @@
 release/
 __pycache__/
 build/
+# the search site's static data: built by scripts/cygnet.sh, attached to the
+# release, unpacked by .github/workflows/pages.yml
+/docs/search/data/
+/docs/search/summaries/
